@@ -24,7 +24,7 @@ jobs:
       contents: write
     steps:
       - uses: actions/checkout@v5
-      - uses: actions/setup-python@v5
+      - uses: actions/setup-python@v7
         with:
           python-version: '3.13'
       - name: The tag is the manifest's version, has its changelog entry and a pinned OpenCCU-Base release

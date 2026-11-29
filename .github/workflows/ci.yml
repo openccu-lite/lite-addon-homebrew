@@ -21,7 +21,7 @@ jobs:
     timeout-minutes: 15
     steps:
       - uses: actions/checkout@v5
-      - uses: actions/setup-python@v5
+      - uses: actions/setup-python@v7
         with:
           python-version: '3.13'
       - name: Shell syntax
@@ -41,7 +41,7 @@ jobs:
           curl -fsSL -o "$RUNNER_TEMP/manifest.schema.json" https://raw.githubusercontent.com/openccu-lite/occulited/master/docs/manifest.schema.json
           SCHEMA="$RUNNER_TEMP/manifest.schema.json" UPSTREAM=build/upstream PACKAGE=dist/homebrew-0.0.0-ci.tar.gz \
             python3 -I -m unittest discover -s test -p 'test_package.py' -v
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         with:
           name: homebrew-package
           path: |
@@ -61,7 +61,7 @@ jobs:
         run: test/rfd-load.sh build/data build/rfd-release
       - name: The device-type sweep, rfd with ASan and UBSan
         run: HMRS_IMAGE="lite-addon-homebrew-hmrs:$(jq -r .stock_ref upstream.json)" HMRS_VARIANT=asan test/rfd-load.sh build/data build/rfd-asan
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         if: always()
         with:
           name: rfd-sweep

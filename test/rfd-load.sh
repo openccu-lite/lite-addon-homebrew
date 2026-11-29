@@ -41,6 +41,7 @@ fi
 
 rm -rf "${RESULTS}"
 mkdir -p "${RESULTS}"
+RESULTS=$(cd "${RESULTS}" && pwd)   # docker takes a relative path for a volume name
 # the image's descriptions without any HB file (a stock release after OpenCCU-Base#414 brings them itself; openccu-lite
 # keeps them out of its image), plus the extracted set
 docker run --rm --init --cap-add SYS_NICE \

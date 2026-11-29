@@ -49,7 +49,7 @@ jobs:
         with:
           ref: main
           fetch-depth: 0
-      - uses: actions/setup-python@v5
+      - uses: actions/setup-python@v7
         with:
           python-version: '3.13'
 
@@ -120,7 +120,7 @@ jobs:
           test/rfd-load.sh build/data build/rfd-release
           HMRS_IMAGE="lite-addon-homebrew-hmrs:$(jq -r .stock_ref upstream.json)" HMRS_VARIANT=asan test/rfd-load.sh build/data build/rfd-asan
 
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         if: steps.prepare.outputs.result == 'release'
         with:
           name: homebrew-${{ steps.prepare.outputs.version }}
