@@ -1,0 +1,220 @@
+# Automatic releases on new upstream data (model: RedMatic's auto-release.yml). Once a day, and by
+# hand, check whether OpenCCU-Base has a newer release tag than the one upstream.json pins. If it has,
+# extract the HB set from it, compare it with the released set (data/), and when the data changed,
+# test it (the package checks and the rfd load test) and release it.
+#
+# The switch is the repository variable AUTO_RELEASE (a manual run may override it with its input):
+#   off (default, also when unset)  check only: nothing is committed, tagged or released. A change is
+#                                   reported in an issue, with the package as the run's artefact.
+#   draft                           commit, tag and create the release as a draft for the maintainer.
+#   publish                         commit, tag and publish the release.
+# draft and publish act only once the repository has at least two published releases: the first two
+# are made and checked by hand (scripts/prepare-release.sh, then a tag; release.yml).
+#
+# Never automatic, whatever the switch: removed device types (users may have such devices paired)
+# and an upstream tag whose extraction fails; both open an issue. A tag that leaves the HB set as it
+# is moves the pin only (committed with draft/publish, which also keeps the schedule alive: GitHub
+# disables a schedule after 60 days without commits).
+#
+# A release is offered to openccu-lite systems by occulited's catalog-resolve, which reads every
+# catalogue entry's newest release every hour; nothing needs to be dispatched.
+name: auto-release
+
+on:
+  schedule:
+    - cron: '41 5 * * *'
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: 'off, draft or publish (empty: the AUTO_RELEASE variable)'
+        required: false
+        default: ''
+
+permissions:
+  contents: write
+  issues: write
+
+concurrency:
+  group: auto-release
+  cancel-in-progress: false
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          ref: main
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+
+      - name: The mode
+        id: mode
+        env:
+          INPUT: ${{ github.event.inputs.mode }}
+          VARIABLE: ${{ vars.AUTO_RELEASE }}
+        run: |
+          mode=${INPUT:-${VARIABLE:-off}}
+          case "$mode" in off|draft|publish) ;; *) echo "unknown mode $mode"; exit 1 ;; esac
+          released=$(gh release list --exclude-drafts --limit 100 --json tagName --jq length)
+          if [ "$mode" != off ] && [ "$released" -lt 2 ]; then
+            echo "$released published releases: the first two are made by hand - checking only"
+            mode=off
+          fi
+          echo "mode=$mode" >> "$GITHUB_OUTPUT"
+          echo "mode $mode ($released published releases)"
+
+      - name: A newer OpenCCU-Base release tag?
+        id: tag
+        run: |
+          repo=$(jq -r .repository upstream.json)
+          pinned=$(jq -r '.ref // ""' upstream.json)
+          tag=$(git ls-remote --tags --refs "$repo" | sed 's#.*refs/tags/##' | grep -E '^[0-9]+\.[0-9]+\.[0-9]+$' | sort -V | tail -n 1)
+          test -n "$tag" || { echo "no release tag found at $repo"; exit 1; }
+          echo "newest $tag, pinned ${pinned:-none}"
+          if [ -n "$pinned" ] && [ "$(printf '%s\n%s\n' "$pinned" "$tag" | sort -V | tail -n 1)" = "$pinned" ]; then
+            echo "nothing newer"
+            exit 0
+          fi
+          echo "tag=$tag" >> "$GITHUB_OUTPUT"
+
+      - name: Extract and compare
+        id: prepare
+        if: steps.tag.outputs.tag != ''
+        run: |
+          set +e
+          scripts/prepare-release.sh "${{ steps.tag.outputs.tag }}" 2>&1 | tee build-prepare.log
+          code=${PIPESTATUS[0]}
+          set -e
+          case $code in
+            0) result=release ;;
+            3) result=unchanged ;;
+            4) result=removed ;;
+            5) result=no-hb ;;
+            *) result=failed ;;
+          esac
+          echo "result=$result" >> "$GITHUB_OUTPUT"
+          echo "result: $result"
+          if [ "$result" = release ]; then
+            echo "version=$(jq -r .version addon/openccu-lite.json)" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: The package passes its checks
+        if: steps.prepare.outputs.result == 'release'
+        run: |
+          pip install --quiet jsonschema==4.26.0
+          curl -fsSL -o "$RUNNER_TEMP/manifest.schema.json" https://raw.githubusercontent.com/openccu-lite/occulited/master/docs/manifest.schema.json
+          python3 -I -m unittest discover -s test -p 'test_extract.py'
+          SCHEMA="$RUNNER_TEMP/manifest.schema.json" UPSTREAM=build/upstream \
+            PACKAGE="dist/homebrew-${{ steps.prepare.outputs.version }}.tar.gz" \
+            python3 -I -m unittest discover -s test -p 'test_package.py' -v
+
+      - name: rfd loads every HB type
+        if: steps.prepare.outputs.result == 'release'
+        run: |
+          test/rfd-load.sh build/data build/rfd-release
+          HMRS_IMAGE="lite-addon-homebrew-hmrs:$(jq -r .stock_ref upstream.json)" HMRS_VARIANT=asan test/rfd-load.sh build/data build/rfd-asan
+
+      - uses: actions/upload-artifact@v4
+        if: steps.prepare.outputs.result == 'release'
+        with:
+          name: homebrew-${{ steps.prepare.outputs.version }}
+          path: |
+            dist/
+            build/changes.md
+
+      - name: Check only - report the new data in an issue
+        if: steps.prepare.outputs.result == 'release' && steps.mode.outputs.mode == 'off'
+        env:
+          TAG: ${{ steps.tag.outputs.tag }}
+          VERSION: ${{ steps.prepare.outputs.version }}
+          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+        run: |
+          title="OpenCCU-Base $TAG: new homebrew device data"
+          if [ -n "$(gh issue list --state open --search "in:title \"$title\"" --json number --jq '.[].number')" ]; then
+            echo "already reported"; exit 0
+          fi
+          {
+            echo "OpenCCU-Base $TAG changes the homebrew device data. A release would be $VERSION:"
+            echo
+            cat build/changes.md
+            echo
+            echo "The package passed its checks and the rfd load test; it is the artefact of $RUN_URL."
+            echo "To release it: \`scripts/prepare-release.sh $TAG\`, commit, tag \`v$VERSION\` (release.yml)."
+          } > issue.md
+          gh issue create --title "$title" --body-file issue.md
+
+      - name: Commit the pin (the HB set is unchanged)
+        if: steps.prepare.outputs.result == 'unchanged' && steps.mode.outputs.mode != 'off'
+        env:
+          TAG: ${{ steps.tag.outputs.tag }}
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add upstream.json
+          git commit -m "OpenCCU-Base $TAG: no change to the homebrew device data"
+          git push origin HEAD:main
+
+      - name: Commit, tag and release
+        if: steps.prepare.outputs.result == 'release' && steps.mode.outputs.mode != 'off'
+        env:
+          TAG: ${{ steps.tag.outputs.tag }}
+          VERSION: ${{ steps.prepare.outputs.version }}
+          MODE: ${{ steps.mode.outputs.mode }}
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add upstream.json data/SOURCE.json data/devices.json addon/openccu-lite.json CHANGELOG.md README.md README.en.md
+          git commit -m "lite-addon-homebrew $VERSION: the homebrew devices of OpenCCU-Base $TAG"
+          git push origin HEAD:main
+          git tag "v$VERSION"
+          git push origin "v$VERSION"
+          awk -v v="$VERSION" '$0 ~ "^## \\[" { on = ($0 ~ "^## \\[" v "\\]"); next } on' CHANGELOG.md > notes.md
+          draft=
+          [ "$MODE" = publish ] || draft=--draft
+          # a tag pushed with the workflow's token starts no workflow, so release.yml does not run for it
+          gh release create "v$VERSION" "dist/homebrew-$VERSION.tar.gz" "dist/homebrew-$VERSION.tar.gz.sha256" \
+            --title "v$VERSION" --notes-file notes.md --verify-tag $draft
+
+      - name: Removed device types or a failed extraction - an issue for the maintainer
+        if: steps.prepare.outputs.result == 'removed' || steps.prepare.outputs.result == 'failed'
+        env:
+          TAG: ${{ steps.tag.outputs.tag }}
+          RESULT: ${{ steps.prepare.outputs.result }}
+          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+        run: |
+          title="OpenCCU-Base $TAG: homebrew data not released automatically ($RESULT)"
+          if [ -n "$(gh issue list --state open --search "in:title \"$title\"" --json number --jq '.[].number')" ]; then
+            echo "already reported"; exit 0
+          fi
+          {
+            if [ "$RESULT" = removed ]; then
+              echo "OpenCCU-Base $TAG removes device types. Users may have such devices paired: release by hand (FORCE=1 scripts/prepare-release.sh $TAG) with a note."
+            else
+              echo "The extraction from OpenCCU-Base $TAG failed."
+            fi
+            echo
+            echo '```'
+            tail -n 60 build-prepare.log
+            echo '```'
+            echo
+            echo "Run: $RUN_URL"
+          } > issue.md
+          gh issue create --title "$title" --body-file issue.md
+
+      - name: Open an issue when the run failed
+        if: failure()
+        env:
+          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+        run: |
+          title="auto-release failed"
+          if [ -n "$(gh issue list --state open --search "in:title \"$title\"" --json number --jq '.[].number')" ]; then
+            exit 0
+          fi
+          printf 'The automatic release run failed: %s\n\nNothing was released unless the log says otherwise.\n' "$RUN_URL" > issue.md
+          gh issue create --title "$title" --body-file issue.md

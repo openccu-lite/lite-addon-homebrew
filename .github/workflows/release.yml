@@ -1,0 +1,60 @@
+# A release: a tag v<version> on main, pushed by hand (scripts/prepare-release.sh prepared the commit).
+# The checks run again for the tag (ci.yml), the package is built with the tag's version from the
+# pinned OpenCCU-Base release tag, and the release is made with the gh CLI: its title is the tag, its
+# notes the changelog's section, its assets the package and its SHA-256 file (the names
+# openccu-lite's catalogue resolves through the manifest's release.fallback_asset). A version with a
+# pre-release part (1.0.0-beta.0) is published as a pre-release.
+name: release
+
+on:
+  push:
+    tags: ['v*']
+
+permissions:
+  contents: read
+
+jobs:
+  ci:
+    uses: ./.github/workflows/ci.yml
+
+  release:
+    runs-on: ubuntu-latest
+    needs: ci
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+      - name: The tag is the manifest's version, has its changelog entry and a pinned OpenCCU-Base release
+        run: |
+          VERSION="${GITHUB_REF_NAME#v}"
+          test "$(jq -r .version addon/openccu-lite.json)" = "$VERSION" || { echo "the manifest's version is not $VERSION"; exit 1; }
+          grep -q "^## \[$VERSION\]" CHANGELOG.md || { echo "CHANGELOG.md has no entry for $VERSION"; exit 1; }
+          ref=$(jq -r .ref upstream.json)
+          echo "$ref" | grep -Eq '^[0-9]+(\.[0-9]+)+$' || { echo "upstream.json pins no OpenCCU-Base release tag ($ref): never released from a dry run"; exit 1; }
+          echo "VERSION=$VERSION" >> "$GITHUB_ENV"
+      - name: Build from the pinned tag
+        run: scripts/pipeline.sh
+        env:
+          VERSION: ${{ env.VERSION }}
+      - name: The package is the released set and passes its checks
+        run: |
+          diff -u data/SOURCE.json build/data/SOURCE.json
+          test "$(jq -r .upstream.commit build/data/SOURCE.json)" = "$(jq -r .commit upstream.json)"
+          UPSTREAM=build/upstream PACKAGE="dist/homebrew-$VERSION.tar.gz" python3 -I -m unittest discover -s test -p 'test_package.py' -v
+          (cd dist && sha256sum -c "homebrew-$VERSION.tar.gz.sha256")
+      - name: The release notes are the changelog's section
+        run: |
+          awk -v v="$VERSION" '$0 ~ "^## \\[" { on = ($0 ~ "^## \\[" v "\\]"); next } on' CHANGELOG.md > notes.md
+          test -s notes.md
+          cat notes.md
+      - name: Release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          pre=
+          case "$VERSION" in *-*) pre=--prerelease ;; esac
+          gh release create "$GITHUB_REF_NAME" "dist/homebrew-$VERSION.tar.gz" "dist/homebrew-$VERSION.tar.gz.sha256" \
+            --title "$GITHUB_REF_NAME" --notes-file notes.md --verify-tag $pre

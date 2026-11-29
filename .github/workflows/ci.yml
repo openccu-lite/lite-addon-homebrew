@@ -1,0 +1,71 @@
+# CI: every push to main, every pull request, by hand, and the checks of a release (release.yml
+# calls it). Fetches the pinned OpenCCU-Base revision (upstream.json; while it pins no release tag,
+# the dry-run ref), extracts the HB set, builds the package, runs the tests, and lets the real rfd
+# load every HB type in hm-radio-simulator.
+name: ci
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+  workflow_call:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    name: extract, package, tests
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+      - name: Shell syntax
+        run: for f in scripts/*.sh test/*.sh addon/update_script addon/homebrew/rc.d; do sh -n "$f" || exit 1; done
+      - name: Unit tests of the extractor
+        run: python3 -I -m unittest discover -s test -p 'test_extract.py' -v
+      - name: Fetch, extract, build
+        run: VERSION=0.0.0-ci scripts/pipeline.sh
+      - name: The released set (data/) is what the pinned tag gives
+        run: |
+          if [ "$(jq -r .ref upstream.json)" = null ]; then echo "no release pinned yet"; exit 0; fi
+          diff -u data/SOURCE.json build/data/SOURCE.json
+          diff -u data/devices.json build/data/devices.json
+      - name: The package, the manifest against occulited's schema
+        run: |
+          pip install --quiet jsonschema==4.26.0
+          curl -fsSL -o "$RUNNER_TEMP/manifest.schema.json" https://raw.githubusercontent.com/openccu-lite/occulited/master/docs/manifest.schema.json
+          SCHEMA="$RUNNER_TEMP/manifest.schema.json" UPSTREAM=build/upstream PACKAGE=dist/homebrew-0.0.0-ci.tar.gz \
+            python3 -I -m unittest discover -s test -p 'test_package.py' -v
+      - uses: actions/upload-artifact@v4
+        with:
+          name: homebrew-package
+          path: |
+            dist/
+            build/data/SOURCE.json
+            build/data/devices.json
+
+  rfd:
+    name: rfd loads every HB type (hm-radio-simulator)
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v5
+      - name: Fetch and extract
+        run: VERSION=0.0.0-ci scripts/pipeline.sh
+      - name: The device-type sweep, release build of rfd
+        run: test/rfd-load.sh build/data build/rfd-release
+      - name: The device-type sweep, rfd with ASan and UBSan
+        run: HMRS_IMAGE="lite-addon-homebrew-hmrs:$(jq -r .stock_ref upstream.json)" HMRS_VARIANT=asan test/rfd-load.sh build/data build/rfd-asan
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: rfd-sweep
+          path: |
+            build/rfd-release/*/sweep/
+            build/rfd-asan/*/sweep/
+            build/rfd-*/run.log
