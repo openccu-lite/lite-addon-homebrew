@@ -1,0 +1,38 @@
+{
+  "format": 1,
+  "id": "homebrew",
+  "name": "Homebrew",
+  "summary": {
+    "de": "Homebrew-Geräte (HB-*, AskSin++) für rfd: Gerätebeschreibungen und Bilder",
+    "en": "Homebrew devices (HB-*, AskSin++) for rfd: device descriptions and pictures"
+  },
+  "description": {
+    "de": "Die Gerätebeschreibungen, Gerätebilder und Gerätedatenbank-Einträge der Homebrew-Geräte (HB-*) aus OpenCCU-Base, damit rfd sie anlernen und bedienen kann. Ersetzt das Addon JP-HB-Devices. Läuft ohne eigenen Prozess; das System legt die Daten an ihren Platz.",
+    "en": "The device descriptions, device pictures and device database entries of the homebrew devices (HB-*) from OpenCCU-Base, so that rfd can pair and drive them. Replaces the JP-HB-Devices addon. Runs no process of its own; the system puts the data in place."
+  },
+  "version": "0.0.0",
+  "homepage": "https://github.com/openccu-lite/lite-addon-homebrew",
+  "licence": "Apache-2.0 AND MIT",
+  "changelog": "https://github.com/openccu-lite/lite-addon-homebrew/blob/main/CHANGELOG.md",
+  "release": {
+    "github": "openccu-lite/lite-addon-homebrew",
+    "fallback_asset": "homebrew-{version}.tar.gz"
+  },
+  "requires": {
+    "lite": "2.1.0-dev.1",
+    "architectures": [
+      "aarch64",
+      "x86_64",
+      "armv7l"
+    ]
+  },
+  "ui": {
+    "icon": "homebrew/www/icon.svg"
+  },
+  "devices": {
+    "rftypes": "homebrew/rftypes",
+    "images": "homebrew/img/devices",
+    "devdb": "homebrew/devdb.tcl"
+  },
+  "runtime": {}
+}

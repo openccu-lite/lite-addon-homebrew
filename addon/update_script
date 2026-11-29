@@ -1,0 +1,49 @@
+#!/bin/sh
+#
+#   update_script of lite-addon-homebrew (MIT): the CCU addon handbook's steps (chapter 02), for
+#   openccu-lite only. The system unpacks the archive below /usr/local/tmp, cd's into it and runs
+#   ./update_script.
+#
+#   The addon is data only: device descriptions (homebrew/rftypes), device pictures
+#   (homebrew/img/devices/50, 250) and device database entries (homebrew/devdb.tcl). It runs no
+#   process. The manifest openccu-lite.json beside this script declares the data in its "devices"
+#   block; the system reads it before this script runs and, after it, links the descriptions where
+#   rfd reads them, restarts rfd, and serves the pictures at the CCU's URLs. At an uninstall the
+#   system removes exactly those links again. This script only copies the tree.
+#
+#   It exits 0, a fresh install too: exit 10 is the classic CCU's "reboot to finish", which
+#   openccu-lite does not need.
+#
+
+ADDON=homebrew
+ADDONS_DIR=/usr/local/addons
+ADDON_DIR=$ADDONS_DIR/$ADDON
+CONF_DIR=/usr/local/etc/config
+WWW_DIR=$CONF_DIR/addons/www/$ADDON
+
+# openccu-lite only (the handbook's detection rule): a classic CCU or OpenCCU has no system that
+# places the data, and OpenCCU brings the homebrew devices in its firmware
+if ! grep -q '^LITE=' /VERSION 2>/dev/null && [ ! -x /usr/bin/occulited ]; then
+    echo "lite-addon-homebrew runs on openccu-lite only"
+    exit 1
+fi
+
+mount | grep /usr/local >/dev/null 2>&1 || mount /usr/local
+
+mkdir -p $ADDONS_DIR && chmod 755 $ADDONS_DIR
+mkdir -p $CONF_DIR/addons/www && chmod 755 $CONF_DIR/addons/www
+mkdir -p $CONF_DIR/rc.d
+
+# everything is the package's: nothing stale may survive an update (a description that left the
+# set must not stay behind)
+rm -rf "${ADDON_DIR:?}"
+mkdir -p $ADDON_DIR
+cp -af $ADDON/. $ADDON_DIR/
+chmod 755 $ADDON_DIR/rc.d
+
+rmdir $WWW_DIR 2>/dev/null
+ln -sfn $ADDON_DIR/www $WWW_DIR
+ln -sf $ADDON_DIR/rc.d $CONF_DIR/rc.d/$ADDON
+
+sync
+exit 0
