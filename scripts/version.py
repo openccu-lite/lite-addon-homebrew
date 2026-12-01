@@ -5,6 +5,10 @@ comes from (3.89.14), and a repackaging of the same upstream data takes a fourth
     scripts/version.py next <current version> <tag>     # the version a release from <tag> gets
     scripts/version.py check <version> [upstream.json]  # may <version> be released from the pin?
     scripts/version.py newer <tag> <pinned tag>         # exit 0 when <tag> is newer than the pin
+    scripts/version.py follows <current version> <tag>  # exit 0 when <tag> needs a release of its own
+
+Every OpenCCU-Base release tag gets a release, also when its HB set is unchanged: the addon's
+version follows OpenCCU-Base. Only the tag the current version already is (or repackages) does not.
 
 check refuses a dry run: the pin must be a release tag (ref == tag), or a commit on top of a release
 tag (a 40-digit ref, the tag it is named after in "tag", and a "note" that says what it is - the
@@ -43,6 +47,13 @@ def next_version(current, tag):
     return tag
 
 
+def follows(current, tag):
+    """Whether a release from <tag> is due although its HB set is unchanged: yes for every tag
+    the current version is not already named after."""
+    cur = current or ""
+    return not (cur == tag or cur.startswith(tag + "."))
+
+
 def check(version, upstream):
     """The reasons <version> may not be released from the pin <upstream> (empty: it may)."""
     problems = []
@@ -78,6 +89,8 @@ def main(argv):
         for p in problems:
             print(p, file=sys.stderr)
         return 1 if problems else 0
+    if cmd == "follows":
+        return 0 if follows(*args) else 1
     if cmd == "newer":
         tag, pinned = args
         return 0 if not is_tag(pinned) or parts(tag) > parts(pinned) else 1

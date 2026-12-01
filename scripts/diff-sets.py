@@ -9,7 +9,8 @@ version bump it calls for.
 that tag (the notes then say so instead of naming a bare commit).
 
 <old dir> may be missing or empty (the first release). The kind of change (the version itself is the upstream tag, scripts/version.py):
-  none   no data file changed (a new upstream tag that did not touch the HB set): no release
+  none   no data file changed (a new upstream tag that did not touch the HB set): still released
+         under the new tag, with the note that it only follows OpenCCU-Base
   patch  descriptions, pictures or database entries changed, no type added or removed
   minor  device types added
   major  device types removed: users may have such devices paired, so this is never released
@@ -99,7 +100,7 @@ def markdown(d, tag=None):
     other = [f for f in d["files"]["changed"] + d["files"]["added"] + d["files"]["removed"]
              if f in ("devdb.tcl", "devices.json")]
     if d["bump"] == "none":
-        lines.append("- No change to the device data.")
+        lines.append(f"- No change to the device data; follows OpenCCU-Base {tag or new.get('ref')}.")
     elif other and not (d["added"] or d["changed"] or d["removed"]):
         lines.append("- Changed device database entries.")
     return "\n".join(lines) + "\n"

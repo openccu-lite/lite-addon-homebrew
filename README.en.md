@@ -188,13 +188,15 @@ test/rfd-load.sh build/data         # rfd loads every device type (Docker, hm-ra
 
 ### Releases
 
-- **The version is the OpenCCU-Base tag** the data comes from: `3.89.14`, `3.89.15`, … A new package of the same data
-  (after a change to the scripts, say) takes a fourth part: `3.89.14.1`.
+- **The version is the OpenCCU-Base tag** the data comes from: `3.89.14`, `3.89.15`, … Every new OpenCCU-Base release
+  gives a release of the addon, also when the homebrew data did not change (the changelog then says "no change to the
+  device data; follows OpenCCU-Base …"). A new package of the same data (after a change to the scripts, say) takes a
+  fourth part: `3.89.14.1`.
 - A release is a tag `v<version>` on `main` (`release.yml`): the manifest's version and the `CHANGELOG.md` entry must
   match, and the package must be built from an OpenCCU-Base release (or a commit on top of one, with a note in
   `upstream.json`), never from a pull request. `scripts/prepare-release.sh <OpenCCU-Base tag> [<version>]` prepares it.
   The release notes name the OpenCCU-Base tag and commit.
-- `auto-release.yml` checks daily for a new OpenCCU-Base release, builds and tests from it, and releases only when the
-  homebrew data changed; a release without a change only moves the pin. The repository variable `AUTO_RELEASE`
-  switches it: `publish` publishes (the setting), `draft` creates a draft, `off` only checks and reports news in an
-  issue. Removed device types are never released automatically.
+- `auto-release.yml` checks daily for a new OpenCCU-Base release, builds and tests from it, and releases it, whether
+  the homebrew data changed or not. The repository variable `AUTO_RELEASE` switches it: `publish` publishes (the
+  setting), `draft` creates a draft, `off` only checks and reports news in an issue. Removed device types are never
+  released automatically.

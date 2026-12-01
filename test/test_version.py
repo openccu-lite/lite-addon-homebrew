@@ -49,6 +49,25 @@ class NextVersion(unittest.TestCase):
                 version.next_version(current, tag)
 
 
+class Follows(unittest.TestCase):
+    """Every new OpenCCU-Base tag is released, also with an unchanged HB set; the tag the current
+    version already follows is not."""
+
+    def test_a_new_tag_is_released(self):
+        self.assertTrue(version.follows("3.89.14", "3.89.15"))
+        self.assertTrue(version.follows("3.89.14.2", "3.89.15"))
+        self.assertTrue(version.follows("0.0.0", "3.89.14"))
+
+    def test_the_released_tag_is_not(self):
+        self.assertFalse(version.follows("3.89.14", "3.89.14"))
+        self.assertFalse(version.follows("3.89.14.1", "3.89.14"))
+
+    def test_main(self):
+        run = lambda *a: subprocess.run([sys.executable, "-I", str(ROOT / "scripts/version.py"), "follows", *a]).returncode
+        self.assertEqual(run("3.89.14", "3.89.15"), 0)
+        self.assertEqual(run("3.89.14", "3.89.14"), 1)
+
+
 class Check(unittest.TestCase):
     TAG_PIN = {"tag": "3.89.15", "ref": "3.89.15", "commit": OTHER, "stock_ref": "3.89.15"}
     COMMIT_PIN = {"tag": "3.89.14", "ref": MERGE, "commit": MERGE, "stock_ref": "3.89.14",
@@ -134,6 +153,12 @@ class Notes(unittest.TestCase):
         self.assertIn("OpenCCU-Base [3.89.14](https://github.com/OpenCCU/OpenCCU-Base/tree/3.89.14) plus the later "
                       "commits up to [`713f0116a39a`]", md)
         self.assertIn("93 device types", md)
+
+    def test_an_unchanged_tag_says_it_follows(self):
+        d = self.d("3.89.15", old={"ref": MERGE, "commit": MERGE})
+        d.update(bump="none", files={"changed": [], "added": [], "removed": []})
+        md = diffsets.markdown(d, "3.89.15")
+        self.assertIn("- No change to the device data; follows OpenCCU-Base 3.89.15.", md)
 
     def test_a_tag_pin_after_a_commit_pin(self):
         md = diffsets.markdown(self.d("3.89.15", old={"ref": MERGE, "commit": MERGE}), "3.89.15")

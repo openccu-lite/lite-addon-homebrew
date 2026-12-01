@@ -15,7 +15,9 @@
 #   OpenCCU-Base's pull request #414, was made so); --note is the sentence upstream.json keeps about
 #   it. Exit codes:
 #     0  prepared
-#     3  the tag changes nothing in the HB set (nothing to release; upstream.json is still pinned)
+#     3  nothing to release: the tag is the one the current version already follows and changes
+#        nothing in the HB set (upstream.json is still pinned). A new tag is always released, also
+#        when its HB set is unchanged (the version follows OpenCCU-Base's releases).
 #     4  device types were removed: a release only with FORCE=1 and a hand-written note
 #     5  the tag has no HB set (an OpenCCU-Base release before the homebrew devices)
 #
@@ -53,16 +55,17 @@ commit=$(python3 -I -c 'import json; print(json.load(open("build/data/SOURCE.jso
 if [ -n "$COMMIT" ] && [ "$commit" != "$COMMIT" ]; then echo "fetched $commit, not $COMMIT" >&2; exit 1; fi
 pin() { if [ -n "$NOTE" ]; then python3 -I scripts/set-pin.py --note "$NOTE" "$@"; else python3 -I scripts/set-pin.py "$@"; fi; }
 
+current=$(python3 -I -c 'import json; print(json.load(open("addon/openccu-lite.json"))["version"])')
 rm -f build/diff.env
 python3 -I scripts/diff-sets.py data build/data --tag "$TAG" --markdown build/changes.md --github-output build/diff.env
 bump=$(sed -n 's/^bump=//p' build/diff.env)
 case "$bump" in
-  none) [ -n "$VERSION" ] || { echo "OpenCCU-Base $TAG changes nothing in the HB set"; \
+  none) [ -n "$VERSION" ] || python3 -I scripts/version.py follows "$current" "$TAG" || \
+          { echo "OpenCCU-Base $TAG changes nothing in the HB set and is already released"; \
           pin "$TAG" "$commit"; exit 3; } ;;
   major) [ "${FORCE:-}" = 1 ] || { echo "OpenCCU-Base $TAG removes device types: release by hand (FORCE=1)"; exit 4; } ;;
 esac
 
-current=$(python3 -I -c 'import json; print(json.load(open("addon/openccu-lite.json"))["version"])')
 [ -n "$VERSION" ] || VERSION=$(python3 -I scripts/version.py next "$current" "$TAG")
 echo "version $current -> $VERSION ($bump)"
 

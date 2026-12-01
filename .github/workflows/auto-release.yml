@@ -1,8 +1,9 @@
 # Automatic releases on new upstream data (model: RedMatic's auto-release.yml). Once a day, and by
 # hand, check whether OpenCCU-Base has a newer release tag than the one upstream.json names ("tag").
-# If it has, extract the HB set from it, compare it with the released set (data/), and when the data
-# changed, test it (the package checks and the rfd load test) and release it. The version is the
-# OpenCCU-Base tag (3.89.15).
+# If it has, extract the HB set from it, compare it with the released set (data/), test it (the
+# package checks and the rfd load test) and release it. Every new tag is released, also when the HB
+# set is unchanged (the notes then say "no change to the device data; follows OpenCCU-Base <tag>"):
+# the version is the OpenCCU-Base tag (3.89.15) and follows every OpenCCU-Base release.
 #
 # The switch is the repository variable AUTO_RELEASE (a manual run may override it with its input):
 #   off (default, also when unset)  check only: nothing is committed, tagged or released. A change is
@@ -13,9 +14,9 @@
 # and checked by hand (scripts/prepare-release.sh, then a tag; release.yml).
 #
 # Never automatic, whatever the switch: removed device types (users may have such devices paired)
-# and an upstream tag whose extraction fails; both open an issue. A tag that leaves the HB set as it
-# is is not released: it moves the pin only (committed with draft/publish, which also keeps the
-# schedule alive: GitHub disables a schedule after 60 days without commits).
+# and an upstream tag whose extraction fails; both open an issue. Each release commits to main, which
+# keeps the schedule alive (GitHub disables a schedule after 60 days without commits). The
+# "unchanged" result (prepare-release.sh exit 3: the tag is already released) only moves the pin.
 #
 # A release is offered to openccu-lite systems by occulited's catalog-resolve, which reads every
 # catalogue entry's newest release every hour; nothing needs to be dispatched.
@@ -150,7 +151,7 @@ jobs:
           } > issue.md
           gh issue create --title "$title" --body-file issue.md
 
-      - name: Commit the pin (the HB set is unchanged)
+      - name: Commit the pin (the tag is already released and its HB set is unchanged)
         if: steps.prepare.outputs.result == 'unchanged' && steps.mode.outputs.mode != 'off'
         env:
           TAG: ${{ steps.tag.outputs.tag }}

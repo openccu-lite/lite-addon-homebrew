@@ -190,13 +190,15 @@ test/rfd-load.sh build/data         # rfd lädt jeden Gerätetyp (Docker, hm-rad
 
 ### Releases
 
-- **Die Version ist der OpenCCU-Base-Tag,** aus dem die Daten stammen: `3.89.14`, `3.89.15`, … Ein neues Paket aus
-  denselben Daten (etwa nach einer Änderung an den Scripten) bekommt eine vierte Stelle: `3.89.14.1`.
+- **Die Version ist der OpenCCU-Base-Tag,** aus dem die Daten stammen: `3.89.14`, `3.89.15`, … Jeder neue
+  OpenCCU-Base-Release ergibt ein Release des Addons, auch wenn sich die Homebrew-Daten nicht geändert haben (dann
+  steht im Changelog „no change to the device data; follows OpenCCU-Base …“). Ein neues Paket aus denselben Daten
+  (etwa nach einer Änderung an den Scripten) bekommt eine vierte Stelle: `3.89.14.1`.
 - Ein Release ist ein Tag `v<Version>` auf `main` (`release.yml`): Version im Manifest und Eintrag im `CHANGELOG.md`
   müssen passen, und das Paket muss aus einem OpenCCU-Base-Release gebaut sein (oder aus einem Commit darauf, mit
   Notiz in `upstream.json`), nie aus einem Pull Request. `scripts/prepare-release.sh <OpenCCU-Base-Tag> [<Version>]`
   bereitet es vor. Die Release-Notizen nennen den OpenCCU-Base-Tag und -Commit.
 - `auto-release.yml` prüft täglich, ob es einen neuen OpenCCU-Base-Release gibt, baut und testet daraus und
-  veröffentlicht nur, wenn sich die Homebrew-Daten geändert haben; ein Release ohne Änderung verschiebt nur den Pin. Die
-  Repository-Variable `AUTO_RELEASE` schaltet das: `publish` veröffentlicht (eingestellt), `draft` legt einen Entwurf
-  an, `off` prüft nur und meldet Neues in einem Issue. Entfernte Gerätetypen werden nie automatisch veröffentlicht.
+  veröffentlicht es, mit oder ohne Änderung an den Homebrew-Daten. Die Repository-Variable `AUTO_RELEASE` schaltet das:
+  `publish` veröffentlicht (eingestellt), `draft` legt einen Entwurf an, `off` prüft nur und meldet Neues in einem
+  Issue. Entfernte Gerätetypen werden nie automatisch veröffentlicht.
