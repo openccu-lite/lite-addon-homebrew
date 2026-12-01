@@ -1,6 +1,5 @@
 # CI: every push to main, every pull request, by hand, and the checks of a release (release.yml
-# calls it). Fetches the pinned OpenCCU-Base revision (upstream.json; while it pins no release tag,
-# the dry-run ref), extracts the HB set, builds the package, runs the tests, and lets the real rfd
+# calls it). Fetches the pinned OpenCCU-Base revision (upstream.json), extracts the HB set, builds the package, runs the tests, and lets the real rfd
 # load every HB type in hm-radio-simulator.
 name: ci
 
@@ -26,14 +25,17 @@ jobs:
           python-version: '3.13'
       - name: Shell syntax
         run: for f in scripts/*.sh test/*.sh addon/update_script addon/homebrew/rc.d; do sh -n "$f" || exit 1; done
-      - name: Unit tests of the extractor
-        run: python3 -I -m unittest discover -s test -p 'test_extract.py' -v
+      - name: Unit tests of the extractor and the version rules
+        run: |
+          python3 -I -m unittest discover -s test -p 'test_extract.py' -v
+          python3 -I -m unittest discover -s test -p 'test_version.py' -v
       - name: Fetch, extract, build
         run: VERSION=0.0.0-ci scripts/pipeline.sh
-      - name: The released set (data/) is what the pinned tag gives
+      - name: The released set (data/) is what the pinned revision gives
+        # data/ is the set of the last release; a newer upstream tag that left the HB set as it was
+        # moves only the pin, so the upstream block (ref, commit) may differ, the files may not
         run: |
-          if [ "$(jq -r .ref upstream.json)" = null ]; then echo "no release pinned yet"; exit 0; fi
-          diff -u data/SOURCE.json build/data/SOURCE.json
+          diff -u <(jq 'del(.upstream)' data/SOURCE.json) <(jq 'del(.upstream)' build/data/SOURCE.json)
           diff -u data/devices.json build/data/devices.json
       - name: The package, the manifest against occulited's schema
         run: |

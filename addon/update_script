@@ -7,9 +7,9 @@
 #   The addon is data only: device descriptions (homebrew/rftypes), device pictures
 #   (homebrew/img/devices/50, 250) and device database entries (homebrew/devdb.tcl). It runs no
 #   process. The manifest openccu-lite.json beside this script declares the data in its "devices"
-#   block; the system reads it before this script runs and, after it, links the descriptions where
+#   block; the system reads it before this script runs and, after it, copies the descriptions where
 #   rfd reads them, restarts rfd, and serves the pictures at the CCU's URLs. At an uninstall the
-#   system removes exactly those links again. This script only copies the tree.
+#   system removes exactly those copies again. This script only copies the tree.
 #
 #   It exits 0, a fresh install too: exit 10 is the classic CCU's "reboot to finish", which
 #   openccu-lite does not need.

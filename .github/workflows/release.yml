@@ -2,8 +2,9 @@
 # The checks run again for the tag (ci.yml), the package is built with the tag's version from the
 # pinned OpenCCU-Base release tag, and the release is made with the gh CLI: its title is the tag, its
 # notes the changelog's section, its assets the package and its SHA-256 file (the names
-# openccu-lite's catalogue resolves through the manifest's release.fallback_asset). A version with a
-# pre-release part (1.0.0-beta.0) is published as a pre-release.
+# openccu-lite's catalogue resolves through the manifest's release.fallback_asset). The version is the
+# OpenCCU-Base tag the data comes from (3.89.15), or that tag with a fourth part for a repackaging
+# (3.89.15.1); scripts/version.py check says whether the pin may be released.
 name: release
 
 on:
@@ -32,8 +33,7 @@ jobs:
           VERSION="${GITHUB_REF_NAME#v}"
           test "$(jq -r .version addon/openccu-lite.json)" = "$VERSION" || { echo "the manifest's version is not $VERSION"; exit 1; }
           grep -q "^## \[$VERSION\]" CHANGELOG.md || { echo "CHANGELOG.md has no entry for $VERSION"; exit 1; }
-          ref=$(jq -r .ref upstream.json)
-          echo "$ref" | grep -Eq '^[0-9]+(\.[0-9]+)+$' || { echo "upstream.json pins no OpenCCU-Base release tag ($ref): never released from a dry run"; exit 1; }
+          python3 -I scripts/version.py check "$VERSION"
           echo "VERSION=$VERSION" >> "$GITHUB_ENV"
       - name: Build from the pinned tag
         run: scripts/pipeline.sh

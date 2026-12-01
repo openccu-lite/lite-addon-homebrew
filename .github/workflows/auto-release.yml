@@ -1,20 +1,21 @@
 # Automatic releases on new upstream data (model: RedMatic's auto-release.yml). Once a day, and by
-# hand, check whether OpenCCU-Base has a newer release tag than the one upstream.json pins. If it has,
-# extract the HB set from it, compare it with the released set (data/), and when the data changed,
-# test it (the package checks and the rfd load test) and release it.
+# hand, check whether OpenCCU-Base has a newer release tag than the one upstream.json names ("tag").
+# If it has, extract the HB set from it, compare it with the released set (data/), and when the data
+# changed, test it (the package checks and the rfd load test) and release it. The version is the
+# OpenCCU-Base tag (3.89.15).
 #
 # The switch is the repository variable AUTO_RELEASE (a manual run may override it with its input):
 #   off (default, also when unset)  check only: nothing is committed, tagged or released. A change is
 #                                   reported in an issue, with the package as the run's artefact.
 #   draft                           commit, tag and create the release as a draft for the maintainer.
-#   publish                         commit, tag and publish the release.
-# draft and publish act only once the repository has at least two published releases: the first two
-# are made and checked by hand (scripts/prepare-release.sh, then a tag; release.yml).
+#   publish                         commit, tag and publish the release (the repository's setting).
+# draft and publish act only once the repository has a published release: the first one was made
+# and checked by hand (scripts/prepare-release.sh, then a tag; release.yml).
 #
 # Never automatic, whatever the switch: removed device types (users may have such devices paired)
 # and an upstream tag whose extraction fails; both open an issue. A tag that leaves the HB set as it
-# is moves the pin only (committed with draft/publish, which also keeps the schedule alive: GitHub
-# disables a schedule after 60 days without commits).
+# is is not released: it moves the pin only (committed with draft/publish, which also keeps the
+# schedule alive: GitHub disables a schedule after 60 days without commits).
 #
 # A release is offered to openccu-lite systems by occulited's catalog-resolve, which reads every
 # catalogue entry's newest release every hour; nothing needs to be dispatched.
@@ -62,8 +63,8 @@ jobs:
           mode=${INPUT:-${VARIABLE:-off}}
           case "$mode" in off|draft|publish) ;; *) echo "unknown mode $mode"; exit 1 ;; esac
           released=$(gh release list --exclude-drafts --limit 100 --json tagName --jq length)
-          if [ "$mode" != off ] && [ "$released" -lt 2 ]; then
-            echo "$released published releases: the first two are made by hand - checking only"
+          if [ "$mode" != off ] && [ "$released" -lt 1 ]; then
+            echo "no published release: the first one is made by hand - checking only"
             mode=off
           fi
           echo "mode=$mode" >> "$GITHUB_OUTPUT"
@@ -73,12 +74,12 @@ jobs:
         id: tag
         run: |
           repo=$(jq -r .repository upstream.json)
-          pinned=$(jq -r '.ref // ""' upstream.json)
+          pinned=$(jq -r '.tag // ""' upstream.json)
           tag=$(git ls-remote --tags --refs "$repo" | sed 's#.*refs/tags/##' | grep -E '^[0-9]+\.[0-9]+\.[0-9]+$' | sort -V | tail -n 1)
           test -n "$tag" || { echo "no release tag found at $repo"; exit 1; }
           echo "newest $tag, pinned ${pinned:-none}"
-          if [ -n "$pinned" ] && [ "$(printf '%s\n%s\n' "$pinned" "$tag" | sort -V | tail -n 1)" = "$pinned" ]; then
-            echo "nothing newer"
+          if ! python3 -I scripts/version.py newer "$tag" "$pinned"; then
+            echo "nothing new: OpenCCU-Base $tag is not newer than the pinned $pinned"
             exit 0
           fi
           echo "tag=$tag" >> "$GITHUB_OUTPUT"
@@ -145,7 +146,7 @@ jobs:
             cat build/changes.md
             echo
             echo "The package passed its checks and the rfd load test; it is the artefact of $RUN_URL."
-            echo "To release it: \`scripts/prepare-release.sh $TAG\`, commit, tag \`v$VERSION\` (release.yml)."
+            echo "To release it: set the repository variable AUTO_RELEASE to publish and run this workflow again, or by hand \`scripts/prepare-release.sh $TAG\`, commit, tag \`v$VERSION\` (release.yml)."
           } > issue.md
           gh issue create --title "$title" --body-file issue.md
 
@@ -170,7 +171,7 @@ jobs:
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add upstream.json data/SOURCE.json data/devices.json addon/openccu-lite.json CHANGELOG.md README.md README.en.md
-          git commit -m "lite-addon-homebrew $VERSION: the homebrew devices of OpenCCU-Base $TAG"
+          git commit -m "$VERSION: the homebrew devices of OpenCCU-Base $TAG"
           git push origin HEAD:main
           git tag "v$VERSION"
           git push origin "v$VERSION"

@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Checks of a built package (scripts/build.sh): what the system installs.
 
-    PACKAGE=dist/homebrew-1.0.0.tar.gz UPSTREAM=build/upstream python3 -m unittest test/test_package.py
+    PACKAGE=dist/homebrew-3.89.14.tar.gz UPSTREAM=build/upstream python3 -m unittest test/test_package.py
 
 PACKAGE defaults to the only dist/homebrew-*.tar.gz, UPSTREAM (the OpenCCU-Base checkout the set was
 extracted from, for the stock pictures and descriptions) to build/upstream. Without a package the

@@ -3,10 +3,13 @@
 one (build/data). Prints the change as Markdown for the changelog and the release notes, and the
 version bump it calls for.
 
-    scripts/diff-sets.py <old dir> <new dir> [--markdown <file>] [--github-output <file>]
+    scripts/diff-sets.py <old dir> <new dir> [--tag <tag>] [--markdown <file>] [--github-output <file>]
 
-<old dir> may be missing or empty (the first release). The bump:
-  none   no data file changed (a new upstream tag that did not touch the HB set)
+--tag is the OpenCCU-Base release tag the new set is named after, when its ref is a commit on top of
+that tag (the notes then say so instead of naming a bare commit).
+
+<old dir> may be missing or empty (the first release). The kind of change (the version itself is the upstream tag, scripts/version.py):
+  none   no data file changed (a new upstream tag that did not touch the HB set): no release
   patch  descriptions, pictures or database entries changed, no type added or removed
   minor  device types added
   major  device types removed: users may have such devices paired, so this is never released
@@ -67,16 +70,26 @@ def diff(old_dir, new_dir):
     }
 
 
-def markdown(d):
+def is_commit(ref):
+    return isinstance(ref, str) and len(ref) == 40 and all(c in "0123456789abcdef" for c in ref)
+
+
+def markdown(d, tag=None):
     new = d["new"]
     repo = new.get("repository", "").rstrip("/")
     lines = []
-    src = f"OpenCCU-Base [{new.get('ref')}]({repo}/tree/{new.get('ref')}) (commit [`{new.get('commit', '')[:12]}`]({repo}/commit/{new.get('commit')}))"
+    commit_link = f"[`{new.get('commit', '')[:12]}`]({repo}/commit/{new.get('commit')})"
+    if is_commit(new.get("ref")) and tag:
+        src = f"OpenCCU-Base [{tag}]({repo}/tree/{tag}) plus the later commits up to {commit_link}"
+    else:
+        src = f"OpenCCU-Base [{new.get('ref')}]({repo}/tree/{new.get('ref')}) (commit {commit_link})"
     if d["first"]:
         lines.append(f"- The homebrew devices of {src}: {d['count']} device types.")
     else:
         old = d["old"]
-        lines.append(f"- Device data from {src}, before {old.get('ref')} (`{old.get('commit', '')[:12]}`).")
+        old_ref = old.get("ref")
+        old_ref = f"`{old_ref[:12]}`" if is_commit(old_ref) else f"{old_ref} (`{old.get('commit', '')[:12]}`)"
+        lines.append(f"- Device data from {src}, before {old_ref}.")
     if d["added"] and not d["first"]:
         lines.append("- New device types: " + ", ".join(f"`{t}`" for t in d["added"]) + ".")
     if d["changed"]:
@@ -96,11 +109,12 @@ def main(argv=None):
     ap = argparse.ArgumentParser()
     ap.add_argument("old")
     ap.add_argument("new")
+    ap.add_argument("--tag")
     ap.add_argument("--markdown")
     ap.add_argument("--github-output")
     a = ap.parse_args(argv)
     d = diff(a.old, a.new)
-    md = markdown(d)
+    md = markdown(d, a.tag)
     if a.markdown:
         Path(a.markdown).write_text(md, encoding="utf-8")
     if a.github_output:

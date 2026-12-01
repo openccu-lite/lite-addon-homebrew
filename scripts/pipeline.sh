@@ -2,24 +2,19 @@
 #
 #   The whole build: fetch the pinned OpenCCU-Base revision, extract the HB set, build the package.
 #
-#     scripts/pipeline.sh                    # upstream.json's ref (a release tag); its dry_run_ref while ref is null
+#     scripts/pipeline.sh                    # upstream.json's ref (a release tag, or a commit on top of one)
 #     REF=3.89.15 scripts/pipeline.sh        # another ref (the auto-release's candidate)
-#     VERSION=1.0.0 scripts/pipeline.sh      # the package's version (default 0.0.0-dev)
+#     VERSION=3.89.15 scripts/pipeline.sh    # the package's version (default 0.0.0-dev)
 #
-#   Leaves build/upstream (the sparse checkout), build/data (the extracted set) and dist/.
-#   DRY_RUN=1 is set in the environment of later steps' logs when the ref is the dry-run one: such a
-#   build is never released (release.yml and auto-release.yml refuse a package whose SOURCE.json
-#   names a ref that is not a release tag).
+#   Leaves build/upstream (the sparse checkout), build/data (the extracted set) and dist/. Whether
+#   a pin may be released is scripts/version.py check's question (release.yml), not this script's.
 #
 set -eu
 cd "$(dirname "$0")/.."
 cfg() { python3 -I -c 'import json,sys; v=json.load(open("upstream.json"))[sys.argv[1]]; print("" if v is None else v)' "$1"; }
 REPO=${REPO:-$(cfg repository)}
 REF=${REF:-$(cfg ref)}
-if [ -z "$REF" ]; then
-  REF=$(cfg dry_run_ref)
-  echo "upstream.json pins no release tag yet: dry run against $REF (never released)"
-fi
+[ -n "$REF" ] || { echo "upstream.json pins no OpenCCU-Base revision" >&2; exit 1; }
 rm -rf build/upstream build/data
 mkdir -p build
 commit=$(scripts/fetch-upstream.sh "$REPO" "$REF" build/upstream)

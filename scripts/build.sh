@@ -4,7 +4,7 @@
 #   dist/homebrew-<version>.tar.gz and its .sha256, one package for every architecture (data and
 #   shell scripts only; the asset name the manifest's release.fallback_asset resolves).
 #
-#     VERSION=1.0.0 scripts/build.sh <extracted dir>
+#     VERSION=3.89.15 scripts/build.sh <extracted dir>
 #
 #   The manifest's "version" is set to VERSION in the package; a release (release.yml) checks that
 #   the committed manifest says the same.
