@@ -1,0 +1,1121 @@
+{
+ "format": 1,
+ "devices": [
+  {
+   "type": "HB-CDL-6",
+   "file": "hb-cdl-6.xml",
+   "model_ids": [
+    "0xF6A9"
+   ],
+   "description": "Codelock device",
+   "images": {
+    "50": "/config/img/devices/50/hb-cdl-6_thumb.png",
+    "250": "/config/img/devices/250/hb-cdl-6.png"
+   }
+  },
+  {
+   "type": "HB-DIS-EP-42BW",
+   "file": "hb-dis-ep-42bw_e_v1_0.xml",
+   "model_ids": [
+    "0xF343"
+   ],
+   "description": "battery powered ePaper Display 4.2 b/w",
+   "images": {
+    "50": "/config/img/devices/50/hb-dis-ep-42bw_thumb.png",
+    "250": "/config/img/devices/250/hb-dis-ep-42bw.png"
+   }
+  },
+  {
+   "type": "HB-DIS-EP-42BW",
+   "file": "hb-dis-ep-42bw_e_v1_1.xml",
+   "model_ids": [
+    "0xF343"
+   ],
+   "description": "battery powered ePaper Display 4.2 b/w",
+   "images": {
+    "50": "/config/img/devices/50/hb-dis-ep-42bw_thumb.png",
+    "250": "/config/img/devices/250/hb-dis-ep-42bw.png"
+   }
+  },
+  {
+   "type": "HB-DIS-EP-42BW-MAINS",
+   "file": "hb-dis-ep-42bw_e_v1_1_mains.xml",
+   "model_ids": [
+    "0xF353"
+   ],
+   "description": "mains powered ePaper Display 4.2 b/w",
+   "images": {
+    "50": "/config/img/devices/50/hb-dis-ep-42bw-mains_thumb.png",
+    "250": "/config/img/devices/250/hb-dis-ep-42bw-mains.png"
+   }
+  },
+  {
+   "type": "HB-DIS-EP-75BW",
+   "file": "hb-dis-ep-75bw_e_1_0.xml",
+   "model_ids": [
+    "0xF347"
+   ],
+   "description": "battery powered ePaper Display 7.5 b/w",
+   "images": {
+    "50": "/config/img/devices/50/hb-dis-ep-75bw_thumb.png",
+    "250": "/config/img/devices/250/hb-dis-ep-75bw.png"
+   }
+  },
+  {
+   "type": "HB-DIS-EP-75BW-MAINS",
+   "file": "hb-dis-ep-75bw_mains_e_1_0.xml",
+   "model_ids": [
+    "0xF357"
+   ],
+   "description": "mains powered ePaper Display 7.5 b/w",
+   "images": {
+    "50": "/config/img/devices/50/hb-dis-ep-75bw-mains_thumb.png",
+    "250": "/config/img/devices/250/hb-dis-ep-75bw-mains.png"
+   }
+  },
+  {
+   "type": "HB-EPTR-DPM",
+   "file": "hb-eptr-dpm.xml",
+   "model_ids": [
+    "0xF361"
+   ],
+   "description": "EPEVER Solar Charger and DPM Power Supply",
+   "images": {
+    "50": "/config/img/devices/50/hb-eptr-dpm_thumb.png",
+    "250": "/config/img/devices/250/hb-eptr-dpm.png"
+   }
+  },
+  {
+   "type": "HB-ES-PMSw1-USB",
+   "file": "hb-es-pmsw1-usb.xml",
+   "model_ids": [
+    "0xF35A"
+   ],
+   "description": "homebrew power meter switch actuator 1-channel for USB",
+   "images": {
+    "50": "/config/img/devices/50/hb-es-pmsw1-usb_thumb.png",
+    "250": "/config/img/devices/250/hb-es-pmsw1-usb.png"
+   }
+  },
+  {
+   "type": "HB-GD-Sw1-TH-TS",
+   "file": "hb-gd-sw1-th-ts.xml",
+   "model_ids": [
+    "0xF35C"
+   ],
+   "description": "Garagentor-Aktor, Kontaktschnittstelle und Temperatur-/Luftfeuchtemessung",
+   "images": {
+    "50": "/config/img/devices/50/hb-gd-sw1-th-ts_thumb.png",
+    "250": "/config/img/devices/250/hb-gd-sw1-th-ts.png"
+   }
+  },
+  {
+   "type": "HB-IBUT-8",
+   "file": "hb-ibut-8.xml",
+   "model_ids": [
+    "0xF206"
+   ],
+   "description": "iButton Control",
+   "images": {
+    "50": "/config/img/devices/50/hb-ibut-8_thumb.png",
+    "250": "/config/img/devices/250/hb-ibut-8.png"
+   }
+  },
+  {
+   "type": "HB-IR-Rcv-RC",
+   "file": "hb-ir-rcv-rc.xml",
+   "model_ids": [
+    "0xF33D"
+   ],
+   "description": "IR Receiver Remote Control",
+   "images": {
+    "50": "/config/img/devices/50/hb-ir-rcv-rc_thumb.png",
+    "250": "/config/img/devices/250/hb-ir-rcv-rc.png"
+   }
+  },
+  {
+   "type": "HB-LC-Bl1-FM-BAT",
+   "file": "hb-lc-bl1-fm-bat.xml",
+   "model_ids": [
+    "0xF321"
+   ],
+   "description": "battery powered radio-controlled blind actuator 1-channel (flush-mount)",
+   "images": {
+    "50": "/config/img/devices/50/7_hm-lc-bl1-fm_thumb.png",
+    "250": "/config/img/devices/250/7_hm-lc-bl1-fm.png"
+   }
+  },
+  {
+   "type": "HB-LC-Bl1-Velux",
+   "file": "hb-lc-bl1-fm-bat.xml",
+   "model_ids": [
+    "0xF20A"
+   ],
+   "description": "battery powered radio-controlled blind actuator 1-channel for Velux",
+   "images": {
+    "50": "/config/img/devices/50/7_hm-lc-bl1-fm_thumb.png",
+    "250": "/config/img/devices/250/7_hm-lc-bl1-fm.png"
+   }
+  },
+  {
+   "type": "HB-LC-Bl1PBU-FM",
+   "file": "hb-lc-bl1pbu-fm.xml",
+   "model_ids": [
+    "0xF337"
+   ],
+   "description": "HM-LC-Bl1PBU-FM mit alternativer FW",
+   "images": {
+    "50": "/config/img/devices/50/PushButton-2ch-wm_thumb.png",
+    "250": "/config/img/devices/250/PushButton-2ch-wm.png"
+   }
+  },
+  {
+   "type": "HB-LC-Bl2-RD",
+   "file": "hb-lc-bl2-rd.xml",
+   "model_ids": [
+    "0xFA00"
+   ],
+   "description": "HB-LC-Bl2-RD, zwei Rolladenaktoren plus Regensensor",
+   "images": {
+    "50": "/config/img/devices/50/hb-lc-bl2-rd_thumb.png",
+    "250": "/config/img/devices/250/hb-lc-bl2-rd.png"
+   }
+  },
+  {
+   "type": "HB-LC-Dim5PWM-CV",
+   "file": "hb-lc-dim5pwm-cv.xml",
+   "model_ids": [
+    "0xF511"
+   ],
+   "description": "5-fach LED PWM Dimmer",
+   "images": {
+    "50": "/config/img/devices/50/114_hm-lc-dim1t-fm-lf_thumb.png",
+    "250": "/config/img/devices/250/114_hm-lc-dim1t-fm-lf.png"
+   }
+  },
+  {
+   "type": "HB-LC-Sw1-FM",
+   "file": "hb-lc-sw1-fm.xml",
+   "model_ids": [
+    "0xF502"
+   ],
+   "description": "HM-LC-Sw1-FM mit alternativer FW",
+   "images": {
+    "50": "/config/img/devices/50/4_hm-lc-sw1-fm_thumb.png",
+    "250": "/config/img/devices/250/4_hm-lc-sw1-fm.png"
+   }
+  },
+  {
+   "type": "HB-LC-Sw1-TP",
+   "file": "hb_switch_tp.xml",
+   "model_ids": [
+    "0xF323"
+   ],
+   "description": "radio-controlled switch actuator 1-channel, with time profile",
+   "images": {
+    "50": "/config/img/devices/50/hb-lc-sw1-tp_thumb.png",
+    "250": "/config/img/devices/250/hb-lc-sw1-tp.png"
+   }
+  },
+  {
+   "type": "HB-LC-Sw12-FM",
+   "file": "hb-lc-sw12-fm.xml",
+   "model_ids": [
+    "0xF320"
+   ],
+   "description": "12fach Schaltaktor",
+   "images": {
+    "50": "/config/img/devices/50/hb-lc-sw12-fm_thumb.png",
+    "250": "/config/img/devices/250/hb-lc-sw12-fm.png"
+   }
+  },
+  {
+   "type": "HB-LC-Sw1PBU-FM",
+   "file": "hb-lc-sw1pbu-fm.xml",
+   "model_ids": [
+    "0xF335"
+   ],
+   "description": "HM-LC-Sw1PBU-FM mit alternativer FW",
+   "images": {
+    "50": "/config/img/devices/50/PushButton-2ch-wm_thumb.png",
+    "250": "/config/img/devices/250/PushButton-2ch-wm.png"
+   }
+  },
+  {
+   "type": "HB-LC-Sw2-FM",
+   "file": "hb-lc-sw2-fm.xml",
+   "model_ids": [
+    "0xF501"
+   ],
+   "description": "HM-LC-Sw2-FM mit alternativer FW",
+   "images": {
+    "50": "/config/img/devices/50/5_hm-lc-sw2-fm_thumb.png",
+    "250": "/config/img/devices/250/5_hm-lc-sw2-fm.png"
+   }
+  },
+  {
+   "type": "HB-LC-Sw2-TP",
+   "file": "hb_switch_tp.xml",
+   "model_ids": [
+    "0xF324"
+   ],
+   "description": "radio-controlled switch actuator 2-channel, with time profile",
+   "images": {
+    "50": "/config/img/devices/50/hb-lc-sw2-tp_thumb.png",
+    "250": "/config/img/devices/250/hb-lc-sw2-tp.png"
+   }
+  },
+  {
+   "type": "HB-LC-Sw2PBU-FM",
+   "file": "hb-lc-sw2pbu-fm.xml",
+   "model_ids": [
+    "0xF336"
+   ],
+   "description": "HM-LC-Sw2PBU-FM mit alternativer FW",
+   "images": {
+    "50": "/config/img/devices/50/PushButton-2ch-wm_thumb.png",
+    "250": "/config/img/devices/250/PushButton-2ch-wm.png"
+   }
+  },
+  {
+   "type": "HB-LC-Sw3-LIDL",
+   "file": "hb-lc-sw3-lidl.xml",
+   "model_ids": [
+    "0xF326"
+   ],
+   "description": "radio-controlled switch actuator 3-channel",
+   "images": {
+    "50": "/config/img/devices/50/hb-lc-sw3-lidl_thumb.png",
+    "250": "/config/img/devices/250/hb-lc-sw3-lidl.png"
+   }
+  },
+  {
+   "type": "HB-LC-Sw4-TP",
+   "file": "hb_switch_tp.xml",
+   "model_ids": [
+    "0xF325"
+   ],
+   "description": "radio-controlled switch actuator 4-channel, with time profile",
+   "images": {
+    "50": "/config/img/devices/50/hb-lc-sw4-tp_thumb.png",
+    "250": "/config/img/devices/250/hb-lc-sw4-tp.png"
+   }
+  },
+  {
+   "type": "HB-LC-SwX-TP",
+   "file": "hb_switch_tp.xml",
+   "model_ids": [
+    "0xF322"
+   ],
+   "description": "radio-controlled switch actuator X-channel, with time profile",
+   "images": {
+    "50": "/config/img/devices/50/hb-lc-swx-tp_thumb.png",
+    "250": "/config/img/devices/250/hb-lc-swx-tp.png"
+   }
+  },
+  {
+   "type": "HB-OU-AF-SEN-TEMP",
+   "file": "hb-ou-af-sen-temp.xml",
+   "model_ids": [
+    "0xF340"
+   ],
+   "description": "AirFlap control with Temperature sensor",
+   "images": {
+    "50": "/config/img/devices/50/hb-ou-af-sen-temp_thumb.png",
+    "250": "/config/img/devices/250/hb-ou-af-sen-temp.png"
+   }
+  },
+  {
+   "type": "HB-OU-MOT-FAN",
+   "file": "hb-ou-mot-fan.xml",
+   "model_ids": [
+    "0xF349"
+   ],
+   "description": "PWM fan control",
+   "images": {
+    "50": "/config/img/devices/50/hb-ou-mot-fan_thumb.png",
+    "250": "/config/img/devices/250/hb-ou-mot-fan.png"
+   }
+  },
+  {
+   "type": "HB-OU-MOT-FAN-RPM",
+   "file": "hb-ou-mot-fan-rpm.xml",
+   "model_ids": [
+    "0xF34F"
+   ],
+   "description": "PWM fan control with rpm monitoring",
+   "images": {
+    "50": "/config/img/devices/50/hb-ou-mot-fan_thumb.png",
+    "250": "/config/img/devices/250/hb-ou-mot-fan.png"
+   }
+  },
+  {
+   "type": "HB-OU-MOT-SERVO",
+   "file": "hb-ou-mot-servo.xml",
+   "model_ids": [
+    "0xF348"
+   ],
+   "description": "Servo motor control",
+   "images": {
+    "50": "/config/img/devices/50/hb-ou-mot-servo_thumb.png",
+    "250": "/config/img/devices/250/hb-ou-mot-servo.png"
+   }
+  },
+  {
+   "type": "HB-OU-MOT-WIN",
+   "file": "hb-ou-mot-win.xml",
+   "model_ids": [
+    "0xF35B"
+   ],
+   "description": "Window motor control",
+   "images": {
+    "50": "/config/img/devices/50/hb-ou-mot-win_thumb.png",
+    "250": "/config/img/devices/250/hb-ou-mot-win.png"
+   }
+  },
+  {
+   "type": "HB-OU-MP3-LED",
+   "file": "hb-ou-mp3-led.xml",
+   "model_ids": [
+    "0xF344"
+   ],
+   "description": "MP3 Player with adressable LED",
+   "images": {
+    "50": "/config/img/devices/50/hb-ou-mp3-led_thumb.png",
+    "250": "/config/img/devices/250/hb-ou-mp3-led.png"
+   }
+  },
+  {
+   "type": "HB-OU-RGB-TEALIGHT",
+   "file": "hb-ou-rgb-tealight.xml",
+   "model_ids": [
+    "0xF351"
+   ],
+   "description": "mains powered tealight with WS2812B RGB LED",
+   "images": {
+    "50": "/config/img/devices/50/hb-ou-rgb-tealight_thumb.png",
+    "250": "/config/img/devices/250/hb-ou-rgb-tealight.png"
+   }
+  },
+  {
+   "type": "HB-OU-RGB-TEALIGHT-BAT",
+   "file": "hb-ou-rgb-tealight-bat.xml",
+   "model_ids": [
+    "0xF350"
+   ],
+   "description": "battery powered tealight with WS2812B RGB LED",
+   "images": {
+    "50": "/config/img/devices/50/hb-ou-rgb-tealight-bat_thumb.png",
+    "250": "/config/img/devices/250/hb-ou-rgb-tealight-bat.png"
+   }
+  },
+  {
+   "type": "HB-OU-RGBW-LED-FX",
+   "file": "hb-ou-rgbw-led-fx.xml",
+   "model_ids": [
+    "0xF352"
+   ],
+   "description": "adressable LED FX Controller",
+   "images": {
+    "50": "/config/img/devices/50/hb-ou-rgbw-led-fx_thumb.png",
+    "250": "/config/img/devices/250/hb-ou-rgbw-led-fx.png"
+   }
+  },
+  {
+   "type": "HB-RC-10-POS",
+   "file": "hb-rc-x-pos.xml",
+   "model_ids": [
+    "0xF32C"
+   ],
+   "description": "10 channel RemoteControl",
+   "images": {
+    "50": "/config/img/devices/50/hb-rc-x-pos_thumb.png",
+    "250": "/config/img/devices/250/hb-rc-x-pos.png"
+   }
+  },
+  {
+   "type": "HB-RC-12-EP-BW",
+   "file": "hb-rc-12-ep-bw.xml",
+   "model_ids": [
+    "0xF346"
+   ],
+   "description": "RemoteControl with ePaper b/w",
+   "images": {
+    "50": "/config/img/devices/50/hb-rc-12-ep-bw_thumb.png",
+    "250": "/config/img/devices/250/hb-rc-12-ep-bw.png"
+   }
+  },
+  {
+   "type": "HB-RC-12-EP-C",
+   "file": "hb-rc-12-ep-c.xml",
+   "model_ids": [
+    "0xF345"
+   ],
+   "description": "RemoteControl with ePaper Color",
+   "images": {
+    "50": "/config/img/devices/50/hb-rc-12-ep-c_thumb.png",
+    "250": "/config/img/devices/250/hb-rc-12-ep-c.png"
+   }
+  },
+  {
+   "type": "HB-RC-2-PBU-LED",
+   "file": "hb-rc-2-pbu-led.xml",
+   "model_ids": [
+    "0xF330"
+   ],
+   "description": "2 remote channel push button with led",
+   "images": {
+    "50": "/config/img/devices/50/hb-rc-2-pbu-led_thumb.png",
+    "250": "/config/img/devices/250/hb-rc-2-pbu-led.png"
+   }
+  },
+  {
+   "type": "HB-RC-4-Dis-TH",
+   "file": "hb-rc-4-dis-th.xml",
+   "model_ids": [
+    "0xF32F"
+   ],
+   "description": "RemoteControl with Display and Temperature measurement",
+   "images": {
+    "50": "/config/img/devices/50/hb-rc-4-dis-th_thumb.png",
+    "250": "/config/img/devices/250/hb-rc-4-dis-th.png"
+   }
+  },
+  {
+   "type": "HB-RC-4-Dis-TH-CRG",
+   "file": "hb-rc-4-dis-th-crg.xml",
+   "model_ids": [
+    "0xF32E"
+   ],
+   "description": "RemoteControl with Display and Temperature measurement (LiPo)",
+   "images": {
+    "50": "/config/img/devices/50/hb-rc-4-dis-th-crg_thumb.png",
+    "250": "/config/img/devices/250/hb-rc-4-dis-th-crg.png"
+   }
+  },
+  {
+   "type": "HB-RC-4-TOUCH",
+   "file": "hb-rc-4-touch.xml",
+   "model_ids": [
+    "0xF32D"
+   ],
+   "description": "HB Remote Control 4 Touch",
+   "images": {
+    "50": "/config/img/devices/50/hb-rc-4-touch_thumb.png",
+    "250": "/config/img/devices/250/hb-rc-4-touch.png"
+   }
+  },
+  {
+   "type": "HB-RC-6-PBU-LED",
+   "file": "hb-rc-6-pbu-led.xml",
+   "model_ids": [
+    "0xF33E"
+   ],
+   "description": "6 remote channel push button with led",
+   "images": {
+    "50": "/config/img/devices/50/hb-rc-6-pbu-led_thumb.png",
+    "250": "/config/img/devices/250/hb-rc-6-pbu-led.png"
+   }
+  },
+  {
+   "type": "HB-RC-X-POS",
+   "file": "hb-rc-x-pos.xml",
+   "model_ids": [
+    "0xF32B"
+   ],
+   "description": "multi channel RemoteControl",
+   "images": {
+    "50": "/config/img/devices/50/hb-rc-x-pos_thumb.png",
+    "250": "/config/img/devices/250/hb-rc-x-pos.png"
+   }
+  },
+  {
+   "type": "HB-Sec-RHS-3",
+   "file": "hb-sec-rhs-3.xml",
+   "model_ids": [
+    "0xF209"
+   ],
+   "description": "HB Rotary Handle Sensor with battery state",
+   "images": {
+    "50": "/config/img/devices/50/hb-sec-rhs-3_thumb.png",
+    "250": "/config/img/devices/250/hb-sec-rhs-3.png"
+   }
+  },
+  {
+   "type": "HB-Sw1-TH-SC",
+   "file": "hb-sw1-th-sc.xml",
+   "model_ids": [
+    "0xF35D"
+   ],
+   "description": "Schalt-Aktor, Kontaktschnittstelle und Temperatur-/Luftfeuchtemessung",
+   "images": {
+    "50": "/config/img/devices/50/hb-sw1-th-sc_thumb.png",
+    "250": "/config/img/devices/250/hb-sw1-th-sc.png"
+   }
+  },
+  {
+   "type": "HB-UNI-DMX-Master",
+   "file": "hb-uni-dmx-master_le_v10.xml",
+   "model_ids": [
+    "0xF342"
+   ],
+   "description": "Universal Simple DMX Controller (Master)",
+   "images": {
+    "50": "/config/img/devices/50/hb-uni-dmx-master_thumb.png",
+    "250": "/config/img/devices/250/hb-uni-dmx-master.png"
+   }
+  },
+  {
+   "type": "HB-UNI-RGB-LED-CTRL",
+   "file": "hb-uni-rgb-led-ctrl.xml",
+   "model_ids": [
+    "0xF341"
+   ],
+   "description": "Adressable RGB LED Controller",
+   "images": {
+    "50": "/config/img/devices/50/hb-uni-rgb-led-ctrl_thumb.png",
+    "250": "/config/img/devices/250/hb-uni-rgb-led-ctrl.png"
+   }
+  },
+  {
+   "type": "HB-UNI-Sen-CAP-MOIST",
+   "file": "hb-uni-sen-cap-moist.xml",
+   "model_ids": [
+    "0xF311"
+   ],
+   "description": "kapazitiver Bodenfeuchtesensor",
+   "images": {
+    "50": "/config/img/devices/50/hb-uni-sen-cap-moist_thumb.png",
+    "250": "/config/img/devices/250/hb-uni-sen-cap-moist.png"
+   }
+  },
+  {
+   "type": "HB-UNI-Sen-CAP-MOIST-T",
+   "file": "hb-uni-sen-cap-moist-t.xml",
+   "model_ids": [
+    "0xF312"
+   ],
+   "description": "kapazitiver Bodenfeuchtesensor mit Temperaturmessung",
+   "images": {
+    "50": "/config/img/devices/50/hb-uni-sen-cap-moist-t_thumb.png",
+    "250": "/config/img/devices/250/hb-uni-sen-cap-moist-t.png"
+   }
+  },
+  {
+   "type": "HB-UNI-Sen-CURRENT",
+   "file": "hb-uni-sen-current.xml",
+   "model_ids": [
+    "0xF34E"
+   ],
+   "description": "universeller Stromsensor",
+   "images": {
+    "50": "/config/img/devices/50/hb-uni-sen-current_thumb.png",
+    "250": "/config/img/devices/250/hb-uni-sen-current.png"
+   }
+  },
+  {
+   "type": "HB-UNI-Sen-DIST-TOF",
+   "file": "hb-uni-sen-dist-tof.xml",
+   "model_ids": [
+    "0xF9D7"
+   ],
+   "description": "universeller Time-of-Flight Entfernungsmesser",
+   "images": {
+    "50": "/config/img/devices/50/hb-uni-sen-dist-tof_thumb.png",
+    "250": "/config/img/devices/250/hb-uni-sen-dist-tof.png"
+   }
+  },
+  {
+   "type": "HB-UNI-Sen-DIST-US",
+   "file": "hb-uni-sen-dist-us.xml",
+   "model_ids": [
+    "0xF9D6"
+   ],
+   "description": "universeller Ultraschall Entfernungsmesser",
+   "images": {
+    "50": "/config/img/devices/50/hb-uni-sen-dist-us_thumb.png",
+    "250": "/config/img/devices/250/hb-uni-sen-dist-us.png"
+   }
+  },
+  {
+   "type": "HB-UNI-Sen-DUMMY-BEACON",
+   "file": "hb-uni-sen-dummy-beacon.xml",
+   "model_ids": [
+    "0xF3FF"
+   ],
+   "description": "Dummy Beacon Device",
+   "images": {
+    "50": "/config/img/devices/50/hb-uni-sen-dummy-beacon_thumb.png",
+    "250": "/config/img/devices/250/hb-uni-sen-dummy-beacon.png"
+   }
+  },
+  {
+   "type": "HB-UNI-Sen-DUMMY-BEACON-V2",
+   "file": "hb-uni-sen-dummy-beacon-v2.xml",
+   "model_ids": [
+    "0xF3FE"
+   ],
+   "description": "Dummy Beacon Device V2",
+   "images": {
+    "50": "/config/img/devices/50/hb-uni-sen-dummy-beacon_thumb.png",
+    "250": "/config/img/devices/250/hb-uni-sen-dummy-beacon.png"
+   }
+  },
+  {
+   "type": "HB-UNI-Sen-DUST",
+   "file": "hb-uni-sen-dust.xml",
+   "model_ids": [
+    "0xF314"
+   ],
+   "description": "NovaFitness SDS011 Feinstaubsensor",
+   "images": {
+    "50": "/config/img/devices/50/hb-uni-sen-dust_thumb.png",
+    "250": "/config/img/devices/250/hb-uni-sen-dust.png"
+   }
+  },
+  {
+   "type": "HB-UNI-Sen-IAQ",
+   "file": "hb-uni-sen-iaq.xml",
+   "model_ids": [
+    "0xF1D1"
+   ],
+   "description": "universeller Luftg&uuml;tesensor",
+   "images": {
+    "50": "/config/img/devices/50/hb-uni-sen-iaq_thumb.png",
+    "250": "/config/img/devices/250/hb-uni-sen-iaq.png"
+   }
+  },
+  {
+   "type": "HB-UNI-Sen-LDR-SC",
+   "file": "hb-uni-sen-ldr-sc.xml",
+   "model_ids": [
+    "0xF313"
+   ],
+   "description": "LDR-Ger&auml;tesensor mit Schliesserkontakt",
+   "images": {
+    "50": "/config/img/devices/50/hb-uni-sen-ldr-sc_thumb.png",
+    "250": "/config/img/devices/250/hb-uni-sen-ldr-sc.png"
+   }
+  },
+  {
+   "type": "HB-UNI-Sen-LEV-TOF",
+   "file": "hb-uni-sen-lev-tof.xml",
+   "model_ids": [
+    "0xF9D3"
+   ],
+   "description": "universeller Time-of-Flight F&uuml;llstandsmesser",
+   "images": {
+    "50": "/config/img/devices/50/hb-uni-sen-lev-tof_thumb.png",
+    "250": "/config/img/devices/250/hb-uni-sen-lev-tof.png"
+   }
+  },
+  {
+   "type": "HB-UNI-Sen-LEV-US",
+   "file": "hb-uni-sen-lev-us.xml",
+   "model_ids": [
+    "0xF9D2"
+   ],
+   "description": "universeller Ultraschall F&uuml;llstandsmesser",
+   "images": {
+    "50": "/config/img/devices/50/hb-uni-sen-lev-us_thumb.png",
+    "250": "/config/img/devices/250/hb-uni-sen-lev-us.png"
+   }
+  },
+  {
+   "type": "HB-UNI-Sen-LEV-US",
+   "file": "hb-uni-sen-lev-us_e_v1_1.xml",
+   "model_ids": [
+    "0xF9D2"
+   ],
+   "description": "universeller Ultraschall F&uuml;llstandsmesser",
+   "images": {
+    "50": "/config/img/devices/50/hb-uni-sen-lev-us_thumb.png",
+    "250": "/config/img/devices/250/hb-uni-sen-lev-us.png"
+   }
+  },
+  {
+   "type": "HB-UNI-Sen-LEV-US",
+   "file": "hb-uni-sen-lev-us_ge_v1_2.xml",
+   "model_ids": [
+    "0xF9D2"
+   ],
+   "description": "universeller Ultraschall F&uuml;llstandsmesser",
+   "images": {
+    "50": "/config/img/devices/50/hb-uni-sen-lev-us_thumb.png",
+    "250": "/config/img/devices/250/hb-uni-sen-lev-us.png"
+   }
+  },
+  {
+   "type": "HB-UNI-Sen-PC-WM",
+   "file": "hb-uni-sen-pc-wm.xml",
+   "model_ids": [
+    "0xF315"
+   ],
+   "description": "PulseCounter WaterMeter",
+   "images": {
+    "50": "/config/img/devices/50/hb-uni-sen-pc-wm_thumb.png",
+    "250": "/config/img/devices/250/hb-uni-sen-pc-wm.png"
+   }
+  },
+  {
+   "type": "HB-UNI-Sen-PF-SC",
+   "file": "hb-uni-sen-pf-sc.xml",
+   "model_ids": [
+    "0xF34D"
+   ],
+   "description": "Tierklappensensor",
+   "images": {
+    "50": "/config/img/devices/50/hb-uni-sen-pf-sc_thumb.png",
+    "250": "/config/img/devices/250/hb-uni-sen-pf-sc.png"
+   }
+  },
+  {
+   "type": "HB-UNI-Sen-PH",
+   "file": "hb-uni-sen-ph.xml",
+   "model_ids": [
+    "0xF316"
+   ],
+   "description": "universeller PH-Sensor",
+   "images": {
+    "50": "/config/img/devices/50/hb-uni-sen-ph_thumb.png",
+    "250": "/config/img/devices/250/hb-uni-sen-ph.png"
+   }
+  },
+  {
+   "type": "HB-UNI-Sen-PH-ORP",
+   "file": "hb-uni-sen-ph-orp.xml",
+   "model_ids": [
+    "0xF317"
+   ],
+   "description": "universeller PH- u. ORP-Sensor",
+   "images": {
+    "50": "/config/img/devices/50/hb-uni-sen-ph-orp_thumb.png",
+    "250": "/config/img/devices/250/hb-uni-sen-ph-orp.png"
+   }
+  },
+  {
+   "type": "HB-UNI-Sen-POOL",
+   "file": "hb-uni-sen-pool.xml",
+   "model_ids": [
+    "0xF318"
+   ],
+   "description": "Pool Multidevice",
+   "images": {
+    "50": "/config/img/devices/50/hb-uni-sen-pool_thumb.png",
+    "250": "/config/img/devices/250/hb-uni-sen-pool.png"
+   }
+  },
+  {
+   "type": "HB-UNI-Sen-PRESS",
+   "file": "hb-uni-sen-press.xml",
+   "model_ids": [
+    "0xE901"
+   ],
+   "description": "universeller 1..x Drucksensor",
+   "images": {
+    "50": "/config/img/devices/50/hb-uni-sen-press_thumb.png",
+    "250": "/config/img/devices/250/hb-uni-sen-press.png"
+   }
+  },
+  {
+   "type": "HB-UNI-Sen-PRESS-SC",
+   "file": "hb-uni-sen-press-sc.xml",
+   "model_ids": [
+    "0xE902"
+   ],
+   "description": "universeller Drucksensor mit Trigger- / Schaltausgang",
+   "images": {
+    "50": "/config/img/devices/50/hb-uni-sen-press_thumb.png",
+    "250": "/config/img/devices/250/hb-uni-sen-press.png"
+   }
+  },
+  {
+   "type": "HB-UNI-Sen-RFID-RC",
+   "file": "hb-uni-sen-rfid-rc.xml",
+   "model_ids": [
+    "0xF33C"
+   ],
+   "description": "RFID Remote Control",
+   "images": {
+    "50": "/config/img/devices/50/hb-uni-sen-rfid-rc_thumb.png",
+    "250": "/config/img/devices/250/hb-uni-sen-rfid-rc.png"
+   }
+  },
+  {
+   "type": "HB-UNI-Sen-TEMP-DS18B20",
+   "file": "hb-uni-sen-temp.xml",
+   "model_ids": [
+    "0xF301"
+   ],
+   "description": "Universal 1..8x Temperatursensor DS18B20",
+   "images": {
+    "50": "/config/img/devices/50/hb-uni-sen-temp-ds18b20_thumb.png",
+    "250": "/config/img/devices/250/hb-uni-sen-temp-ds18b20.png"
+   }
+  },
+  {
+   "type": "HB-UNI-Sen-TEMP-IR",
+   "file": "hb-uni-sen-temp-ir.xml",
+   "model_ids": [
+    "0xF308"
+   ],
+   "description": "Universal Infrarot Temperatursensor",
+   "images": {
+    "50": "/config/img/devices/50/hb-uni-sen-temp-ir_thumb.png",
+    "250": "/config/img/devices/250/hb-uni-sen-temp-ir.png"
+   }
+  },
+  {
+   "type": "HB-UNI-Sen-TEMP-MAX6675",
+   "file": "hb-uni-sen-temp-max6675.xml",
+   "model_ids": [
+    "0xF309"
+   ],
+   "description": "MAX6675 Temperatursensor",
+   "images": {
+    "50": "/config/img/devices/50/hb-uni-sen-temp-max6675_thumb.png",
+    "250": "/config/img/devices/250/hb-uni-sen-temp-max6675.png"
+   }
+  },
+  {
+   "type": "HB-UNI-Sen-TEMP-MAX6675-DT",
+   "file": "hb-uni-sen-temp-max6675-dt.xml",
+   "model_ids": [
+    "0xF310"
+   ],
+   "description": "MAX6675 Temperatur-Differenzsensor",
+   "images": {
+    "50": "/config/img/devices/50/hb-uni-sen-temp-max6675-dt_thumb.png",
+    "250": "/config/img/devices/250/hb-uni-sen-temp-max6675-dt.png"
+   }
+  },
+  {
+   "type": "HB-UNI-Sen-TEMP-SC",
+   "file": "hb-uni-sen-temp-sc.xml",
+   "model_ids": [
+    "0xF306"
+   ],
+   "description": "Temperatursensor mit Grenzwert-Schliesserkontakt",
+   "images": {
+    "50": "/config/img/devices/50/hb-uni-sen-temp-sc_thumb.png",
+    "250": "/config/img/devices/250/hb-uni-sen-temp-sc.png"
+   }
+  },
+  {
+   "type": "HB-UNI-Sen-VOLT",
+   "file": "hb-uni-sen-volt.xml",
+   "model_ids": [
+    "0xF34A"
+   ],
+   "description": "universeller Spannungsmesser",
+   "images": {
+    "50": "/config/img/devices/50/hb-uni-sen-volt_thumb.png",
+    "250": "/config/img/devices/250/hb-uni-sen-volt.png"
+   }
+  },
+  {
+   "type": "HB-UNI-Sen-WEA",
+   "file": "hb-uni-sen-wea.xml",
+   "model_ids": [
+    "0xF1D0"
+   ],
+   "description": "universeller Wetterdatensensor",
+   "images": {
+    "50": "/config/img/devices/50/hb-uni-sen-wea_thumb.png",
+    "250": "/config/img/devices/250/hb-uni-sen-wea.png"
+   }
+  },
+  {
+   "type": "HB-UNI-Sen-WEA",
+   "file": "hb-uni-sen-wea_e_v12.xml",
+   "model_ids": [
+    "0xF1D0"
+   ],
+   "description": "universeller Wetterdatensensor",
+   "images": {
+    "50": "/config/img/devices/50/hb-uni-sen-wea_thumb.png",
+    "250": "/config/img/devices/250/hb-uni-sen-wea.png"
+   }
+  },
+  {
+   "type": "HB-UNI-Sen-WEA",
+   "file": "hb-uni-sen-wea_e_v13.xml",
+   "model_ids": [
+    "0xF1D0"
+   ],
+   "description": "universeller Wetterdatensensor",
+   "images": {
+    "50": "/config/img/devices/50/hb-uni-sen-wea_thumb.png",
+    "250": "/config/img/devices/250/hb-uni-sen-wea.png"
+   }
+  },
+  {
+   "type": "HB-UNI-Sen-WEA",
+   "file": "hb-uni-sen-wea_ge_v14.xml",
+   "model_ids": [
+    "0xF1D0"
+   ],
+   "description": "universeller Wetterdatensensor",
+   "images": {
+    "50": "/config/img/devices/50/hb-uni-sen-wea_thumb.png",
+    "250": "/config/img/devices/250/hb-uni-sen-wea.png"
+   }
+  },
+  {
+   "type": "HB-UNI-Sen-WEA",
+   "file": "hb-uni-sen-wea_le_v10.xml",
+   "model_ids": [
+    "0xF1D0"
+   ],
+   "description": "universeller Wetterdatensensor",
+   "images": {
+    "50": "/config/img/devices/50/hb-uni-sen-wea_thumb.png",
+    "250": "/config/img/devices/250/hb-uni-sen-wea.png"
+   }
+  },
+  {
+   "type": "HB-UNI-Sen-WEIGHT",
+   "file": "hb-uni-sen-weight.xml",
+   "model_ids": [
+    "0xF34B"
+   ],
+   "description": "universeller W&auml;gesensor",
+   "images": {
+    "50": "/config/img/devices/50/hb-uni-sen-weight_thumb.png",
+    "250": "/config/img/devices/250/hb-uni-sen-weight.png"
+   }
+  },
+  {
+   "type": "HB-UNI-Sen-WEIGHT-SC",
+   "file": "hb-uni-sen-weight-sc.xml",
+   "model_ids": [
+    "0xF34C"
+   ],
+   "description": "universeller W&auml;gesensor mit Schlie&szlig;erkontakt",
+   "images": {
+    "50": "/config/img/devices/50/hb-uni-sen-weight-sc_thumb.png",
+    "250": "/config/img/devices/250/hb-uni-sen-weight-sc.png"
+   }
+  },
+  {
+   "type": "HB-UNI-SenAct-4-4-RC",
+   "file": "hb-uni-senact-4-4-rc.xml",
+   "model_ids": [
+    "0xF332"
+   ],
+   "description": "4x Aktor u. 4x Taster",
+   "images": {
+    "50": "/config/img/devices/50/hb-uni-senact-4-4_thumb.png",
+    "250": "/config/img/devices/250/hb-uni-senact-4-4.png"
+   }
+  },
+  {
+   "type": "HB-UNI-SenAct-4-4-RC-BAT",
+   "file": "hb-uni-senact-4-4-rc-bat.xml",
+   "model_ids": [
+    "0xF334"
+   ],
+   "description": "4x Aktor u. 4x Taster (Batteriebetrieb)",
+   "images": {
+    "50": "/config/img/devices/50/hb-uni-senact-4-4-bat_thumb.png",
+    "250": "/config/img/devices/250/hb-uni-senact-4-4-bat.png"
+   }
+  },
+  {
+   "type": "HB-UNI-SenAct-4-4-SC",
+   "file": "hb-uni-senact-4-4-sc.xml",
+   "model_ids": [
+    "0xF331"
+   ],
+   "description": "4x Aktor u. 4x Kontakt",
+   "images": {
+    "50": "/config/img/devices/50/hb-uni-senact-4-4_thumb.png",
+    "250": "/config/img/devices/250/hb-uni-senact-4-4.png"
+   }
+  },
+  {
+   "type": "HB-UNI-SenAct-4-4-SC-BAT",
+   "file": "hb-uni-senact-4-4-sc-bat.xml",
+   "model_ids": [
+    "0xF333"
+   ],
+   "description": "4x Aktor u. 4x Kontakt (Batteriebetrieb)",
+   "images": {
+    "50": "/config/img/devices/50/hb-uni-senact-4-4-bat_thumb.png",
+    "250": "/config/img/devices/250/hb-uni-senact-4-4-bat.png"
+   }
+  },
+  {
+   "type": "HB-UNI-SenAct-8-8-RC",
+   "file": "hb-uni-senact-8-8-rc.xml",
+   "model_ids": [
+    "0xF338"
+   ],
+   "description": "8x Aktor u. 8x Taster",
+   "images": {
+    "50": "/config/img/devices/50/hb-uni-senact-8-8_thumb.png",
+    "250": "/config/img/devices/250/hb-uni-senact-8-8.png"
+   }
+  },
+  {
+   "type": "HB-UNI-SenAct-8-8-RC-BAT",
+   "file": "hb-uni-senact-8-8-rc-bat.xml",
+   "model_ids": [
+    "0xF339"
+   ],
+   "description": "8x Aktor u. 8x Taster (Batteriebetrieb)",
+   "images": {
+    "50": "/config/img/devices/50/hb-uni-senact-8-8-bat_thumb.png",
+    "250": "/config/img/devices/250/hb-uni-senact-8-8-bat.png"
+   }
+  },
+  {
+   "type": "HB-UNI-SenAct-8-8-SC",
+   "file": "hb-uni-senact-8-8-sc.xml",
+   "model_ids": [
+    "0xF33A"
+   ],
+   "description": "8x Aktor u. 8x Kontakt",
+   "images": {
+    "50": "/config/img/devices/50/hb-uni-senact-8-8_thumb.png",
+    "250": "/config/img/devices/250/hb-uni-senact-8-8.png"
+   }
+  },
+  {
+   "type": "HB-UNI-SenAct-8-8-SC-BAT",
+   "file": "hb-uni-senact-8-8-sc-bat.xml",
+   "model_ids": [
+    "0xF33B"
+   ],
+   "description": "8x Aktor u. 8x Kontakt (Batteriebetrieb)",
+   "images": {
+    "50": "/config/img/devices/50/hb-uni-senact-8-8-bat_thumb.png",
+    "250": "/config/img/devices/250/hb-uni-senact-8-8-bat.png"
+   }
+  },
+  {
+   "type": "HB-WDS40-THP-I",
+   "file": "hb-wds40-thp-o.xml",
+   "model_ids": [
+    "0xF305"
+   ],
+   "description": "sensor with temperature, humidity, air pressure (indoor)",
+   "images": {
+    "50": "/config/img/devices/50/13_hm-ws550sth-i_thumb.png",
+    "250": "/config/img/devices/250/13_hm-ws550sth-i.png"
+   }
+  },
+  {
+   "type": "HB-WDS40-THP-O",
+   "file": "hb-wds40-thp-o.xml",
+   "model_ids": [
+    "0xF307"
+   ],
+   "description": "sensor with temperature, humidity, air pressure (outdoor)",
+   "images": {
+    "50": "/config/img/devices/50/TH_CS_thumb.png",
+    "250": "/config/img/devices/250/TH_CS.png"
+   }
+  }
+ ]
+}

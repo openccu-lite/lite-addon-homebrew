@@ -10,7 +10,7 @@
     "de": "Die Gerätebeschreibungen, Gerätebilder und Gerätedatenbank-Einträge der Homebrew-Geräte (HB-*) aus OpenCCU-Base, damit rfd sie anlernen und bedienen kann. Ersetzt das Addon JP-HB-Devices. Läuft ohne eigenen Prozess; das System legt die Daten an ihren Platz.",
     "en": "The device descriptions, device pictures and device database entries of the homebrew devices (HB-*) from OpenCCU-Base, so that rfd can pair and drive them. Replaces the JP-HB-Devices addon. Runs no process of its own; the system puts the data in place."
   },
-  "version": "0.0.0",
+  "version": "3.89.14",
   "homepage": "https://github.com/openccu-lite/lite-addon-homebrew",
   "licence": "Apache-2.0 AND MIT",
   "changelog": "https://github.com/openccu-lite/lite-addon-homebrew/blob/main/CHANGELOG.md",

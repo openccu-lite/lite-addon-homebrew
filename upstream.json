@@ -1,7 +1,8 @@
 {
  "repository": "https://github.com/OpenCCU/OpenCCU-Base",
- "ref": null,
- "commit": null,
- "dry_run_ref": "pull/414/head",
- "stock_ref": "3.89.14"
+ "tag": "3.89.14",
+ "ref": "713f0116a39a0450030b8a374718cbcd8b45c909",
+ "commit": "713f0116a39a0450030b8a374718cbcd8b45c909",
+ "stock_ref": "3.89.14",
+ "note": "OpenCCU-Base 3.89.14 plus the merge of pull request #414 (the homebrew devices, merged 2026-11-30 into master as this commit); OpenCCU-Base had no release tag with them yet. The first release, 3.89.14, is built from this commit; the next pin is a release tag."
 }
